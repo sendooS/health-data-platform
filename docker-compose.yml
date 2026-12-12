@@ -4,7 +4,8 @@
 # Check:  open http://localhost:8080/fhir/metadata (first start can take ~1-2 min)
 services:
   fhir:
-    image: hapiproject/hapi:latest
+    # Pinned: hapi 9.0.0 (":latest" in Dec 2026) fails on searches deeper than ~2000 results
+    image: hapiproject/hapi:v8.8.0-1
     container_name: hapi-fhir
     ports:
       - "8080:8080"
