@@ -1,0 +1,32 @@
+# Local HAPI FHIR server backed by PostgreSQL.
+# Setup:  cp .env.example .env   (then set your own password in .env)
+# Start:  docker compose up -d
+# Check:  open http://localhost:8080/fhir/metadata (first start can take ~1-2 min)
+services:
+  fhir:
+    image: hapiproject/hapi:latest
+    container_name: hapi-fhir
+    ports:
+      - "8080:8080"
+    environment:
+      spring.datasource.url: "jdbc:postgresql://db:5432/${POSTGRES_DB}"
+      spring.datasource.username: "${POSTGRES_USER}"
+      spring.datasource.password: "${POSTGRES_PASSWORD}"
+      spring.datasource.driverClassName: "org.postgresql.Driver"
+      spring.jpa.properties.hibernate.dialect: "ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect"
+      hapi.fhir.fhir_version: "R4"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: hapi-db
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB}"
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    volumes:
+      - hapi-data:/var/lib/postgresql/data
+
+volumes:
+  hapi-data:

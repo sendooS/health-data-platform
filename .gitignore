@@ -1,0 +1,26 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Synthea jar and generated data (large; regenerate locally)
+*.jar
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Terraform (for Phase 2)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
